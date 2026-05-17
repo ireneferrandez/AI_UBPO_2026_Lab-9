@@ -1,0 +1,19 @@
+Selected Model: ResNet18 with Frozen Feature Extractor.
+
+1. Technical JustificationClassification 
+Accuracy: This model achieved the highest performance in testing (100% accuracy), significantly outperforming the SimpleCNN (86%) and slightly exceeding the fine-tuned version (97%).  
+Training Time: It is the most efficient approach, training in only 30.23 seconds, which is 33% faster than fine-tuning.  
+Implementation Complexity: It requires the least effort as only the final linear layer (classifier head) needs replacement, keeping the rest of the architecture standard.  
+
+2. Expected Advantages
+Suitability for Small Datasets: By freezing the feature extractor, the model effectively reuses robust visual knowledge from ImageNet without the risk of destroying these filters with a small training set of only 144-240 images.  
+Reduced Overfitting: Your results showed that unfreezing more layers (fine-tuning) actually lowered accuracy, confirming that for this specific dataset size, the frozen approach is more stable.  
+
+3. Possible Risks
+Closed-Set Limitation: The model assumes every input belongs to one of the three known classes. It will force a prediction (often with high confidence) even on sensor noise or unknown land-cover types.  
+Domain Gap: While ImageNet features are powerful, they are based on ground-level photos. There is a risk that some satellite-specific spectral patterns might not be perfectly captured compared to a model trained on massive Earth Observation data.  
+
+4. Deployment & Operational Considerations
+Resource Efficiency: The low training and inference overhead make this model ideal for potential onboard processing or rapid mission-specific updates.  
+Operational Reliability: To ensure safe deployment, this model must be integrated with an Out-of-Distribution (OOD) detection mechanism to reject inputs that do not belong to the forest, residential, or river classes.  
+Visual Validation: Grad-CAM should be used during the final QA phase to ensure the model focuses on actual geographical features rather than image artifacts.  

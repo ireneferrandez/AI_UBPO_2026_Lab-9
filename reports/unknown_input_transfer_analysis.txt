@@ -1,0 +1,11 @@
+• Does the transfer model also force a known class prediction?
+Yes, the model is a closed-set classifier and must assign the input to one of the three known classes.
+
+• Does it give high confidence on unknown input?
+Yes, as seen in your execution, it can give high confidence even on incorrect or out-of-distribution samples.
+
+• Is transfer learning enough to solve out-of-distribution detection?
+No, transfer learning improves accuracy for known tasks but does not automatically solve reliability or out-of-distribution safety problems.
+
+• What additional mechanism would be needed in an operational system?
+Operational systems require additional engineering such as uncertainty estimation, expert review, robustness testing, or dedicated out-of-distribution detection mechanisms.

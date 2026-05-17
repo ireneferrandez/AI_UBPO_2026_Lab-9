@@ -1,0 +1,15 @@
+TRANSFER LEARNING REPORT
+========================
+
+Model: ResNet18 pretrained on ImageNet
+Training mode: fine-tuned last ResNet block
+Trainable layers: layer4 and final classifier
+
+Classes: ['forest', 'residential', 'river']
+Epochs: 8
+Learning rate: 0.001
+Training time: 45.06 seconds
+Test accuracy: 0.9722
+
+Interpretation:
+The model reused pretrained visual features and trained only a new classifier head for the EuroSAT subset.

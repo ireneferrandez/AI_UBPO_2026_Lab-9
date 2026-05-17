@@ -1,0 +1,15 @@
+TRANSFER LEARNING REPORT
+========================
+
+Model: ResNet18 pretrained on ImageNet
+Training mode: frozen feature extractor
+Classifier: replaced final linear layer
+
+Classes: ['forest', 'residential', 'river']
+Epochs: 8
+Learning rate: 0.001
+Training time: 30.23 seconds
+Test accuracy: 1.0000
+
+Interpretation:
+The model reused pretrained visual features and trained only a new classifier head for the EuroSAT subset.

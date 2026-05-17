@@ -1,0 +1,42 @@
+1. SimpleCNN from scratch
+-Accuracy: 0.8611
+-Training time: High (requires 20 epochs).  
+-Comments: Decent results, but limited by learning visual patterns from a small dataset without prior knowledge. 
+
+2. ResNet18 frozen feature extractor
+-Accuracy: 1.0000
+-Training time: 30.23s
+-Comments: Perfect performance; effectively reuses general visual knowledge with minimal trainable parameters.
+
+3. ResNet18 fine-tuned last block
+-Accuracy: 0.9722
+-Training time: 45.06s
+-Comments: Slightly lower accuracy than frozen; unfreezing layers increased flexibility but also the risk of overfitting on this small sample.
+
+BEST ACCURACY: ResNet18 frozen feature extractor (1.0000)
+FASTEST TRAINING: ResNet18 frozen feature extractor (30.23s)
+BEST ENGINEERING TRADE-OFF: ResNet18 frozen feature extractor (Max accuracy and speed for this dataset size).
+
+• Which model achieved the best accuracy?
+The ResNet18 frozen feature extractor, which reached 1.0000 (100%) accuracy.
+
+• Which model trained fastest?
+The ResNet18 frozen feature extractor, with a training time of 30.23 seconds.
+
+• Which model required the least implementation effort?
+The ResNet18 frozen model, as it only requires replacing the final classifier head without unfreezing specific layers.
+
+• Which model is most suitable for a small dataset?
+The ResNet18 frozen feature extractor, because it reuses robust visual knowledge and minimizes the risk of overfitting.
+
+• Which model is most suitable for a real operational system?
+The ResNet18 variants (Transfer/Fine-tuned), due to their higher reliability and better feature extraction for Earth Observation.
+
+• When would you train a CNN from scratch?
+When you have a massive dataset or the image data comes from non-standard sensors fundamentally different from ImageNet.
+
+• When would you use transfer learning?
+When you have a small dataset, limited computing power, or need rapid prototyping.
+
+• When would you fine-tune a pretrained model?
+When you need to maximize accuracy and allow the model to adapt to specific satellite patterns like land-cover textures or river shapes.

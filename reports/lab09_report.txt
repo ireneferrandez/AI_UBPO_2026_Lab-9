@@ -1,0 +1,16 @@
+TASK  Create Grad-CAM Script:
+
+• Which regions of the image were highlighted by Grad-CAM?
+Grad-CAM highlights specific image regions that were most important for the model's prediction, such as forest textures, river shapes, or building patterns.
+
+• Did the highlighted regions make sense for the predicted class?
+Yes, for a reliable model, the heatmap should highlight the river-like structures for a "river" prediction or vegetation textures for a "forest" prediction.
+
+• Did the model focus on land-cover patterns or irrelevant image regions?
+The visualization allows you to verify if the model focuses on actual land-cover patterns or is distracted by irrelevant cues like background color, image artifacts, or dataset bias.
+
+• Did Grad-CAM reveal anything that accuracy alone did not show?
+Yes; Grad-CAM can reveal if a model is "right for the wrong reasons," such as achieving high accuracy by focusing on corner patterns or sensor noise instead of the actual land-cover.
+
+• Would such a visualization be useful during model validation for Earth Observation systems?
+Absolutely; it is an essential interpretation tool for engineers to inspect model behavior, though it should be combined with robustness testing and expert review for a complete safety guarantee.
